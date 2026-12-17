@@ -9,7 +9,7 @@
 
 #define MAX_LEN 128  // size of the input buffer
 #define MIN_LEN 8  // minimum length of a decent password
-#define GOOD_LEN  // length that earns a bonus point
+#define GOOD_LEN 12  // length that earns a bonus point
 
 
 #define HAS_UPPER 1
@@ -18,7 +18,7 @@
 #define HAS_SPECIAL 8
 
 
-// returns 1 (upper), 2 (lower), 4 (digit) or 8 (special)
+// a funtion that returns 1 (upper), 2 (lower), 4 (digit) or 8 (special)
 int char_class(char c) {
     if(c >= 'A' && c <= 'Z')
         return HAS_UPPER;
@@ -37,4 +37,23 @@ int get_type_mask(const char *pw, int length) {
     for (int i = 0; i < length; i++)
         mask = mask | char_class(pw[i]);
     return mask;
+}
+
+
+// a function that turns the length and the mask into a score from 0 to 6
+int calculate_score(int length, int mask) {
+    int score = 0;
+    if (length >= MIN_LEN)
+        score++;
+    if (length >= GOOD_LEN)
+        score++;
+    if (mask & HAS_UPPER)
+        score++;
+    if (mask & HAS_LOWER)
+        score++;
+    if (mask & HAS_DIGIT)
+        score++;
+    if (mask & HAS_SPECIAL)
+        score++;
+    return score;
 }
