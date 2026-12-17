@@ -57,3 +57,14 @@ int calculate_score(int length, int mask) {
         score++;
     return score;
 }
+
+
+// a function that turns the score into a word, a short password is always weak
+const char* get_rating(int length, int score) {
+    if(length < MIN_LEN || score <= 3)
+        return "Weak";
+    else if (score <= 5)
+        return "Moderate";
+    else 
+        return "Strong";
+}
