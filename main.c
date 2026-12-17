@@ -85,3 +85,59 @@ void print_tips(int length, int mask) {
     if (!(mask & HAS_SPECIAL))
         printf("  Tip: add a special character (like ! @ # $).\n");
 }
+
+
+// the main function
+int main(void)
+{
+    char pw[MAX_LEN];
+    char answer[MAX_LEN];
+    int length;
+    int mask;
+    int score;
+    const char *rating;
+
+
+    printf("=== Password Strength Checker ===\n");
+
+
+    do {
+        printf("\nEnter a password: ");
+        if (fgets(pw, MAX_LEN, stdin) == NULL)
+            break;
+
+        
+        length = strlen(pw);
+
+
+        if (length > 0 && pw[length - 1] == '\n') {   // remove the newline character at the end of the entered password
+            pw[length - 1] = '\0';
+            length--;
+        }
+
+
+        mask   = get_type_mask(pw, length);
+        score  = calculate_score(length, mask);
+        rating = get_rating(length, score);
+
+
+        printf("Length    : %d\n", length);
+        printf("Uppercase : %s\n", (mask & HAS_UPPER)   ? "Yes" : "No");
+        printf("Lowercase : %s\n", (mask & HAS_LOWER)   ? "Yes" : "No");
+        printf("Digit     : %s\n", (mask & HAS_DIGIT)   ? "Yes" : "No");
+        printf("Special   : %s\n", (mask & HAS_SPECIAL) ? "Yes" : "No");
+        printf("Score     : %d / 6\n", score);
+        printf("Rating    : %s\n", rating);
+        print_tips(length, mask);
+
+
+        printf("\nTest another password? (y/n): ");
+        if (fgets(answer, MAX_LEN, stdin) == NULL)
+            break;
+    
+
+    } while (answer[0] == 'y' || answer[0] == 'Y');
+
+    printf("Goodbye!\n");
+    return 0;
+}
