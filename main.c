@@ -18,7 +18,7 @@
 #define HAS_SPECIAL 8
 
 
-//returns 1 (upper), 2 (lower), 4 (digit) or 8 (special)
+// returns 1 (upper), 2 (lower), 4 (digit) or 8 (special)
 int char_class(char c) {
     if(c >= 'A' && c <= 'Z')
         return HAS_UPPER;
@@ -28,4 +28,13 @@ int char_class(char c) {
         return HAS_DIGIT;
     else 
         return HAS_SPECIAL;
-} 
+}
+
+
+// loops over the password and ORs every char_class into a mask (0 to 15)
+int get_type_mask(const char *pw, int length) {
+    int mask = 0;
+    for (int i = 0; i < length; i++)
+        mask = mask | char_class(pw[i]);
+    return mask;
+}
