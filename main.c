@@ -68,3 +68,20 @@ const char* get_rating(int length, int score) {
     else 
         return "Strong";
 }
+
+
+// a function that prints one tip for every rule the password fails
+void print_tips(int length, int mask) {
+    if (length < MIN_LEN)
+        printf("  Tip: use at least %d characters.\n", MIN_LEN);
+    else if (length < GOOD_LEN)
+        printf("  Tip: %d or more characters is even better.\n", GOOD_LEN);
+    if (!(mask & HAS_UPPER))
+        printf("  Tip: add an uppercase letter.\n");
+    if (!(mask & HAS_LOWER))
+        printf("  Tip: add a lowercase letter.\n");
+    if (!(mask & HAS_DIGIT))
+        printf("  Tip: add a digit.\n");
+    if (!(mask & HAS_SPECIAL))
+        printf("  Tip: add a special character (like ! @ # $).\n");
+}
